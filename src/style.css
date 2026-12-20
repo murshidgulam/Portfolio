@@ -83,3 +83,14 @@ body.light .hero-photo{opacity:.88;filter:grayscale(35%)}
 body.light .hero-photo{opacity:.92;filter:grayscale(20%) brightness(1.02)}
 .hero-content{text-shadow:0 2px 24px rgba(0,0,0,.35)}
 body.light .hero-content{text-shadow:none}
+
+/* Portrait crop fix: transparent PNG, show full face */
+.hero-photo{
+ width:min(360px,76vw);height:auto;aspect-ratio:auto;
+ object-fit:contain;object-position:center top;
+ filter:none;opacity:1;border-radius:0;
+ -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);
+ mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);
+}
+body.light .hero-photo{filter:none;opacity:1}
+@media(max-width:767px){.hero-photo{width:min(300px,72vw);top:78px}.hero-content{padding-top:230px}}
