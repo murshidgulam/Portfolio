@@ -27,8 +27,9 @@ body.dark .btn-accent{color:#04211C}
 .btn-outline-accent{border:1px solid var(--line);color:var(--text);border-radius:10px;background:transparent}
 .btn-outline-accent:hover{border-color:var(--accent);color:var(--accent)}
 
-.hero{padding:150px 0 84px;background:radial-gradient(760px 420px at 15% -5%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%)}
-.availability{background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;padding:8px 14px;font-size:.85rem;font-weight:600;white-space:normal;text-align:left}
+.hero{padding:150px 0 84px;background:radial-gradient(560px 300px at 85% -10%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 60%)}
+.hero .container{position:relative;z-index:1}
+.availability{position:relative;z-index:2;background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;padding:8px 14px;font-size:.85rem;font-weight:600;white-space:normal;text-align:left}
 .stats strong{display:block;font-family:'Sora';font-size:1.7rem;color:var(--accent)}
 .stats span{color:var(--muted);font-size:.92rem}
 .profile-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 50px rgba(15,118,110,.12)}
