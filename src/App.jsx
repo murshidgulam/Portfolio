@@ -23,7 +23,7 @@ export default function App(){
   <button className="toggle" onClick={()=>setLight(!light)}>{light?'🌙 DARK':'☀ LIGHT'}</button>
  </nav>
 
- <header className="hero" id="top"><div className="reveal">
+ <header className="hero" id="top"><img className="hero-photo" src="murshid.png" alt="Md Gulam Murshid"/><div className="reveal hero-content">
   <p className="mono"><span className="dot"></span>Frontend Developer · India</p>
   <h1>Md Gulam<br/><em>Murshid</em></h1>
   <p className="lead2">I build clean, fast websites with React — for businesses that want customers, and teams that want quality.</p>
@@ -47,11 +47,10 @@ export default function App(){
   <p className="mono">01 / The person behind the work</p>
   <h2 className="mt-3">Engineering mind,<br/><em>builder's ambition.</em></h2>
   <div className="row align-items-center g-5 mt-3">
-   <div className="col-lg-7">
+   <div className="col-lg-12">
     <p className="lead2 mx-0 text-start">Beginner-to-intermediate frontend, beginner backend — improving every week through real projects. Frontend internship completed at Smart Hive Technologies (Jun–Jul 2026), continuing as Junior Developer since August 2026.</p>
     <div className="mt-4">{skills.map(s=><span className="pill" key={s}>{s}</span>)}</div>
    </div>
-   <div className="col-lg-5"><div className="portrait"><img src="murshid.png" alt="Md Gulam Murshid"/></div></div>
   </div>
  </div></section>
 
