@@ -187,6 +187,28 @@ body.dark .card:hover{box-shadow:0 14px 30px rgba(0,0,0,.45)}
 /* Accessibility */
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1!important;transform:none!important}}
+
+/* Mobile fixes from live screenshots */
+.mock-ui{position:absolute;inset:0;padding:34px 24px 20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;color:#fff}
+.mock-ui strong{font-family:'Sora';font-size:19px;line-height:1.3;max-width:88%}
+.mock-tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:999px}
+.mock-btn{background:#fff;color:#0F766E;font-weight:700;font-size:13px;padding:8px 16px;border-radius:8px;margin-top:4px}
+.mock-line{background:rgba(255,255,255,.14);padding:8px 12px;border-radius:8px;font-size:13px}
+.mock{position:relative;min-height:190px}
+@media(max-width:640px){
+ .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+ .stat b{font-size:24px}
+ .stat span{font-size:12.5px;line-height:1.4;display:block}
+ .nav{left:12px;right:12px;padding:10px 14px}
+ .logo{font-size:21px}
+ .hire{padding:10px 16px!important}
+ .wa-float{width:50px;height:50px;right:14px;bottom:14px}
+ .wa-float svg{width:26px;height:26px}
+ body{padding-bottom:0}
+ .contact-box{padding:40px 22px}
+ section{padding:56px 0}
+ .hero{padding-top:118px}
+}
 </style>
 </head>
 <body>
@@ -234,20 +256,20 @@ body.dark .card:hover{box-shadow:0 14px 30px rgba(0,0,0,.45)}
     <p class="lead">Real work, built and shipped — including production work from my Smart Hive internship.</p>
     <div class="cards">
       <article class="card">
-        <div class="mock m1"><span class="bar b1"></span><span class="bar b2"></span><span class="bar b3"></span></div>
+        <div class="mock m1"><div class="mock-ui"><span class="mock-tag">React · Figma to Code</span><strong>Make your interior more minimalistic &amp; modern</strong><span class="mock-btn">Shop Now</span></div></div>
         <h3>Panto Furniture Website</h3>
         <p>Responsive furniture website built from a Figma design at Smart Hive — reusable React components, hero, products, materials, testimonials and footer.</p>
         <p class="stack">React.js • Vite • Bootstrap 5 • CSS</p>
       </article>
       <article class="card">
-        <div class="mock m2"><span class="bar b1"></span><span class="bar b2"></span><span class="bar b3"></span></div>
+        <div class="mock m2"><div class="mock-ui"><span class="mock-tag">Node · Express · EJS</span><strong>My Notes</strong><span class="mock-line">✎ Meeting notes — edited today</span><span class="mock-line">✎ Project ideas — edited yesterday</span></div></div>
         <h3>Notes Management App</h3>
         <p>Server-rendered web app for creating and editing notes, with full route and page flows on Node.js and Express.</p>
         <p class="stack">Node.js • Express.js • EJS • MongoDB</p>
         <a class="go" href="https://github.com/murshidgulam/notes-management-app" target="_blank" rel="noopener">View on GitHub →</a>
       </article>
       <article class="card">
-        <div class="mock m3"><span class="bar b1"></span><span class="bar b2"></span><span class="bar b3"></span></div>
+        <div class="mock m3"><div class="mock-ui"><span class="mock-tag">HTML · CSS · JavaScript</span><strong>Student Dashboard</strong><span class="mock-line">Attendance 92% · Marks 8.4 CGPA</span><span class="mock-btn">View Subjects</span></div></div>
         <h3>Student Dashboard</h3>
         <p>Responsive dashboard for attendance, subjects and marks — interactive sidebar navigation with dark mode.</p>
         <p class="stack">HTML • CSS • JavaScript</p>
