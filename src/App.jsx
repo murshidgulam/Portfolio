@@ -283,8 +283,6 @@ function Contact() {
           </div>
           <p className="mt-4 mb-0">
             <a href="https://github.com/murshidgulam" target="_blank" rel="noreferrer" className="social-link">GitHub</a>
-            <span className="muted"> · </span>
-            <a href="https://www.linkedin.com/in/mdgulammurshid" target="_blank" rel="noreferrer" className="social-link">LinkedIn</a>
           </p>
         </div>
       </div>
