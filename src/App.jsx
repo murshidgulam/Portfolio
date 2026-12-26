@@ -76,6 +76,9 @@ export default function App(){
  const [light,setLight]=useState(()=>localStorage.getItem('theme')==='light')
  const [activeSkill,setActiveSkill]=useState(null)
  const [skillsRef,skillsInView]=useInView()
+ const [contactRef,contactInView]=useInView()
+ const [copied,setCopied]=useState(false)
+ const copyEmail=async()=>{try{await navigator.clipboard.writeText('gulammurshid775@gmail.com');setCopied(true);setTimeout(()=>setCopied(false),1800)}catch{}}
  useEffect(()=>{document.body.classList.toggle('light',light);localStorage.setItem('theme',light?'light':'dark')},[light])
  return <>
  <nav className="navpill">
@@ -159,19 +162,24 @@ export default function App(){
   </div></div></div>
  </div></section>
 
- <section id="contact" className="rule text-center"><div className="container">
-  <p className="mono"><span className="dot"></span>Available for freelance &amp; internships</p>
-  <h2 className="mt-3">Let's build<br/><em>something great.</em></h2>
-  <a className="btn-pill mt-4" href={WA} target="_blank" rel="noreferrer">Chat on WhatsApp ↗</a>
-  <p className="muted mt-4">Reply within a day · Free first consultation · <a className="link-u" href="mailto:gulammurshid775@gmail.com">gulammurshid775@gmail.com</a></p>
+ <section id="contact" className="rule text-center"><div ref={contactRef} className={`container contact-wrap${contactInView?' in-view':''}`}>
+  <p className="mono contact-reveal" style={{'--d':'0s'}}><span className="dot dot-pulse"></span>Available for freelance &amp; internships</p>
+  <h2 className="mt-3 contact-reveal" style={{'--d':'.12s'}}>Let's build<br/><em>something great.</em></h2>
+  <div className="contact-reveal" style={{'--d':'.24s'}}>
+   <a className="btn-pill btn-wa mt-4" href={WA} target="_blank" rel="noreferrer">
+    <svg className="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>
+    Chat on WhatsApp ↗</a>
+  </div>
+  <p className="muted mt-4 contact-reveal" style={{'--d':'.36s'}}>Reply within a day · Free first consultation · <a className="link-u" href="mailto:gulammurshid775@gmail.com">gulammurshid775@gmail.com</a>{' '}
+   <button type="button" className="copy-btn" onClick={copyEmail} aria-label="Copy email address">{copied?'Copied ✓':'Copy'}</button></p>
  </div></section>
 
  <footer><div className="container d-flex justify-content-between flex-wrap gap-3">
   <span className="serif fs-3">Murshid</span>
   <span>
-   <a className="link-u me-3" href="https://github.com/murshidgulam" target="_blank" rel="noreferrer">GitHub</a>
-   <a className="link-u me-3" href="https://www.linkedin.com/in/mdgulammurshid" target="_blank" rel="noreferrer">LinkedIn</a>
-   <a className="link-u" href="#top">Back to top ↑</a>
+   <a className="link-u footer-link me-3" href="https://github.com/murshidgulam" target="_blank" rel="noreferrer">GitHub</a>
+   <a className="link-u footer-link me-3" href="https://www.linkedin.com/in/mdgulammurshid" target="_blank" rel="noreferrer">LinkedIn</a>
+   <a className="link-u footer-link" href="#top">Back to top ↑</a>
   </span>
  </div>
  <div className="container mt-4 d-flex justify-content-between flex-wrap">
