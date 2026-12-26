@@ -141,10 +141,6 @@ export default function App(){
    <a className="btn-pill" href="#contact">Hire me ↓</a>
    <a className="link-u" href="resume.pdf" download>Download CV ↗</a>
   </div>
-  <div className="row mt-5 pt-4 rule text-start w-100">
-   <div className="col-6"><p className="mono">Scroll ↓</p></div>
-   <div className="col-6 text-end"><p className="mono">React · MERN</p></div>
-  </div>
  </div></header>
 
  <Stats/>

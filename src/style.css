@@ -9,7 +9,7 @@ body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-seri
 .navpill{position:fixed;top:14px;left:14px;right:14px;z-index:1030;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:24px;padding:14px 22px;display:flex;justify-content:space-between;align-items:center}
 .navpill a{color:var(--ink);text-decoration:none}
 .toggle{background:transparent;color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:8px 18px;font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.12em}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:130px 20px 44px}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:130px 20px 30px}
 h1{font-family:Fraunces,serif;font-size:clamp(3.4rem,11vw,8.5rem);line-height:.98;font-weight:600}
 h1 em,h2 em{color:var(--accent)}
 h2{font-family:Fraunces,serif;font-size:clamp(2.5rem,6.5vw,5rem);line-height:1.02;font-weight:600}
@@ -50,7 +50,7 @@ img{max-width:100%}
 h2{overflow-wrap:break-word}
 @media(max-width:767px){
  .navpill{top:10px;left:10px;right:10px;padding:11px 16px;border-radius:20px}
- .hero{min-height:auto;padding:128px 18px 36px}
+ .hero{min-height:auto;padding:128px 18px 26px}
  h1{font-size:clamp(2.9rem,14vw,4.2rem)}
  h2{font-size:clamp(2.15rem,10.5vw,3rem)}
  .lead2{font-size:1.05rem}
