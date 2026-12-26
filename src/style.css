@@ -98,3 +98,11 @@ body.light .hero-photo{filter:none;opacity:1}
 /* Certifications */
 .cert-card{border-left:3px solid var(--accent)}
 .cert-id{margin-top:18px;letter-spacing:.08em;text-transform:none;overflow-wrap:anywhere}
+
+/* Project description cards (no empty gradient thumbs) */
+.proj-card{border-top:3px solid var(--accent);display:flex;flex-direction:column}
+.proj-card h3{line-height:1.15}
+.proj-features{color:var(--muted);padding-left:1.15rem;margin:14px 0 0}
+.proj-features li{margin:6px 0}
+.proj-features li::marker{color:var(--accent)}
+.proj-links{margin-top:auto;padding-top:22px;display:flex;gap:22px;flex-wrap:wrap;font-weight:600}

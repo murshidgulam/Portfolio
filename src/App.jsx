@@ -1,9 +1,18 @@
 import { useEffect, useState } from 'react'
 const WA='https://wa.me/919142125265?text='+encodeURIComponent('Hi Murshid, I want a website')
 const projects=[
- ['Panto Furniture Website','01 · React · Bootstrap','Responsive React website built from a Figma design.','t1','Panto Furniture','col-lg-7','https://github.com/murshidgulam'],
- ['Notes Management App','02 · Node · Express · EJS','Full-stack notes app with CRUD operations.','t2','My Notes','col-lg-5','https://github.com/murshidgulam/notes-management-app'],
- ['Student Dashboard','03 · HTML · CSS · JS','Dashboard UI with sidebar and dark mode.','t3','Dashboard','col-lg-5','https://murshidgulam.github.io/Projects/student-dashboard/'],
+ {title:'Panto Furniture Website',meta:'01 · Landing Page',tags:['React','Bootstrap','Figma'],
+  desc:'A responsive landing page for a furniture brand, built in React with Bootstrap from a Figma design — clean layout and a mobile-friendly experience.',
+  features:['Built from a Figma design','Responsive, mobile-first layout','React components with Bootstrap styling'],
+  links:[['GitHub ↗','https://github.com/murshidgulam']]},
+ {title:'Notes Management App',meta:'02 · Full-Stack App',tags:['Node.js','Express','EJS','MongoDB'],
+  desc:'A full-stack notes app where users create their own account and manage their personal notes, with MongoDB storing users and notes.',
+  features:['Sign up, login and logout','Passwords stored hashed','Create, edit and delete notes','MongoDB database'],
+  links:[['GitHub Repository ↗','https://github.com/murshidgulam/notes-management-app']]},
+ {title:'Student Dashboard',meta:'03 · Frontend UI',tags:['HTML','CSS','JavaScript'],
+  desc:'A purely frontend student dashboard built with HTML, CSS and JavaScript — attendance, subjects and notifications at a glance, with subject cards and a marks table.',
+  features:['Attendance, subjects & notifications summary','Subject cards','Marks and grades table','No backend — pure frontend'],
+  links:[['Live Site ↗','https://murshidgulam.github.io/Projects/student-dashboard/'],['GitHub ↗','https://github.com/murshidgulam/Projects']]},
 ]
 const services=[
  ['Business Website','₹10,000–18,000','5 pages, mobile-first, WhatsApp enquiry, basic SEO.'],
@@ -57,13 +66,17 @@ export default function App(){
  <section id="work" className="rule"><div className="container">
   <p className="mono">02 / Selected work</p>
   <h2 className="mt-3 mb-5">Work that<br/><em>speaks first.</em></h2>
-  <div className="row g-5">{projects.map(([t,meta,d,cls,img,col,link])=>(
-   <div className={col} key={t}><a className="proj" href={link} target="_blank" rel="noreferrer">
-    <div className={`thumb ${cls}`}>{img}</div>
-    <p className="mono mt-3">{meta}</p>
-    <h3 className="serif fs-1">{t}</h3>
-    <p className="muted">{d}</p><span className="link-u">Explore ↗</span>
-   </a></div>))}
+  <div className="row g-4">{projects.map(pr=>(
+   <div className="col-md-6 col-lg-4" key={pr.title}><article className="card2 proj-card">
+    <p className="mono">{pr.meta}</p>
+    <h3 className="serif fs-2 mt-2">{pr.title}</h3>
+    <p className="muted mt-2">{pr.desc}</p>
+    <ul className="proj-features">{pr.features.map(f=><li key={f}>{f}</li>)}</ul>
+    <div className="mt-3">{pr.tags.map(t=><span className="pill" key={t}>{t}</span>)}</div>
+    <div className="proj-links">{pr.links.map(([label,href])=>(
+     <a className="link-u" key={href} href={href} target="_blank" rel="noreferrer">{label}</a>))}
+    </div>
+   </article></div>))}
   </div>
  </div></section>
 
