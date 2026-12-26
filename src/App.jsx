@@ -133,7 +133,7 @@ export default function App(){
   <button className="toggle" onClick={()=>setLight(!light)}>{light?'🌙 DARK':'☀ LIGHT'}</button>
  </nav>
 
- <header className="hero" id="top"><img className="hero-photo" src="murshid.png" alt="Md Gulam Murshid"/><div className="reveal hero-content">
+ <header className="hero" id="top"><picture><source srcSet="murshid.svg" type="image/svg+xml"/><img className="hero-photo" src="murshid.png" alt="Md Gulam Murshid" width="433" height="577" loading="eager" fetchPriority="high"/></picture><div className="reveal hero-content">
   <p className="mono"><span className="dot"></span>Frontend Developer · India</p>
   <h1>Md Gulam<br/><em>Murshid</em></h1>
   <p className="lead2">I build clean, fast websites with React — for businesses that want customers, and teams that want quality.</p>
@@ -143,6 +143,7 @@ export default function App(){
   </div>
  </div></header>
 
+ <main>
  <Stats/>
 
  <section id="about"><div className="container">
@@ -215,6 +216,7 @@ export default function App(){
   <p className="muted mt-4 contact-reveal" style={{'--d':'.36s'}}>Reply within a day · Free first consultation · <a className="link-u" href="mailto:gulammurshid775@gmail.com">gulammurshid775@gmail.com</a>{' '}
    <button type="button" className="copy-btn" onClick={copyEmail} aria-label="Copy email address">{copied?'Copied ✓':'Copy'}</button></p>
  </div></section>
+ </main>
 
  <footer><div className="container d-flex justify-content-between flex-wrap gap-3">
   <span className="serif fs-3">Murshid</span>

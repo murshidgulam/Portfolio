@@ -1,8 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
 html{scroll-behavior:smooth;overflow-x:hidden}
 
-:root{--bg:#080807;--surface:#161512;--ink:#F3EDE0;--muted:#A79F8E;--faint:#7E7768;--accent:#D07A33;--border:rgba(243,237,224,.16)}
-body.light{--bg:#F4EFE4;--surface:#FFFCF4;--ink:#141310;--muted:#625B4D;--faint:#8A8171;--accent:#A85E1F;--border:rgba(20,19,16,.16)}
+:root{--bg:#080807;--surface:#161512;--ink:#F3EDE0;--muted:#A79F8E;--faint:#8A8171;--accent:#D07A33;--border:rgba(243,237,224,.16)}
+body.light{--bg:#F4EFE4;--surface:#FFFCF4;--ink:#141310;--muted:#625B4D;--faint:#6E6656;--accent:#A85E1F;--border:rgba(20,19,16,.16)}
 body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;transition:.35s}
 .serif{font-family:Fraunces,Georgia,serif}.mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;color:var(--faint)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:10px}
