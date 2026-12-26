@@ -106,3 +106,25 @@ body.light .hero-photo{filter:none;opacity:1}
 .proj-features li{margin:6px 0}
 .proj-features li::marker{color:var(--accent)}
 .proj-links{margin-top:auto;padding-top:22px;display:flex;gap:22px;flex-wrap:wrap;font-weight:600}
+
+/* Interactive stats */
+.stats-row .stat{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s)}
+.stats-row.in-view .stat{opacity:1;transform:none}
+.stat-link{display:block;text-decoration:none;color:var(--ink);border-radius:18px;padding:10px 14px;margin:-10px -14px;transition:transform .25s ease,background .25s ease}
+.stat-link:hover,.stat-link:active,.stat-link:focus-visible{transform:translateY(-4px);background:var(--surface)}
+.stat-link strong{color:var(--ink)}
+.stat-link p{margin-bottom:0}
+/* Interactive skill pills */
+.skill-pill{display:inline-flex;align-items:center;gap:7px;background:transparent;cursor:pointer;transition:transform .25s ease,border-color .25s ease,color .25s ease,background .25s ease,opacity .55s ease var(--d,0s)}
+.skills-wrap .skill-pill{opacity:0;transform:translateY(14px)}
+.skills-wrap.in-view .skill-pill{opacity:1;transform:none}
+.skill-pill:hover,.skill-pill:active,.skill-pill:focus-visible{transform:translateY(-3px);border-color:var(--accent);color:var(--ink)}
+.skill-pill.active{border-color:var(--accent);color:var(--ink);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.skill-icon{width:16px;height:16px;flex:none}
+.skill-hint{font-size:.95rem}
+.proj-card{transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+.proj-highlight{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){
+ .stats-row .stat,.skills-wrap .skill-pill{opacity:1;transform:none;transition:none}
+ .stat-link:hover,.skill-pill:hover{transform:none}
+}

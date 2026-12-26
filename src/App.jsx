@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 const WA='https://wa.me/919142125265?text='+encodeURIComponent('Hi Murshid, I want a website')
 const projects=[
  {title:'Panto Furniture Website',meta:'01 · Landing Page',tags:['React','Bootstrap','Figma'],
@@ -20,8 +20,62 @@ const services=[
  ['Fixes & Redesign','₹3,000–6,000','Mobile layout, speed, design improvements.'],
 ]
 const skills=['HTML5','CSS3','JavaScript','React','Bootstrap','Node.js','Express','EJS','MongoDB','Git','GitHub','Figma']
+const I=({c,children})=>(<svg className="skill-icon" viewBox="0 0 24 24" aria-hidden="true" style={{color:c}}>{children}</svg>)
+const T=({children,x=12,y=16,size=9})=>(<text x={x} y={y} textAnchor="middle" fontSize={size} fontWeight="700" fill="currentColor" fontFamily="Inter,system-ui,sans-serif">{children}</text>)
+const skillIcons={
+ 'HTML5':<I c="#E34F26"><path d="M4 3h16l-1.5 17L12 22l-6.5-2L4 3z" fill="currentColor" opacity=".18"/><path d="M4 3h16l-1.5 17L12 22l-6.5-2L4 3z" fill="none" stroke="currentColor" strokeWidth="1.6"/><T>5</T></I>,
+ 'CSS3':<I c="#1572B6"><path d="M4 3h16l-1.5 17L12 22l-6.5-2L4 3z" fill="currentColor" opacity=".18"/><path d="M4 3h16l-1.5 17L12 22l-6.5-2L4 3z" fill="none" stroke="currentColor" strokeWidth="1.6"/><T>3</T></I>,
+ 'JavaScript':<I c="#D9A400"><rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor" opacity=".2"/><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" strokeWidth="1.6"/><T size={8}>JS</T></I>,
+ 'React':<I c="#149ECA"><circle cx="12" cy="12" r="2" fill="currentColor"/><g fill="none" stroke="currentColor" strokeWidth="1.4"><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></g></I>,
+ 'Bootstrap':<I c="#7952B3"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor" opacity=".2"/><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" strokeWidth="1.6"/><T>B</T></I>,
+ 'Node.js':<I c="#539E43"><path d="M12 2.5 20.5 7.2v9.6L12 21.5 3.5 16.8V7.2L12 2.5z" fill="currentColor" opacity=".18"/><path d="M12 2.5 20.5 7.2v9.6L12 21.5 3.5 16.8V7.2L12 2.5z" fill="none" stroke="currentColor" strokeWidth="1.6"/><T size={7.5}>JS</T></I>,
+ 'Express':<I c="currentColor"><T size={8}>ex</T></I>,
+ 'EJS':<I c="#B4CA65"><T size={8}>&lt;/&gt;</T></I>,
+ 'MongoDB':<I c="#47A248"><path d="M12 2.5c3.2 3.4 5 6.8 5 10.2a5 5 0 0 1-9.4 2.2C6.4 11.4 8.4 6.4 12 2.5z" fill="currentColor" opacity=".25"/><path d="M12 2.5c3.2 3.4 5 6.8 5 10.2a5 5 0 0 1-9.4 2.2C6.4 11.4 8.4 6.4 12 2.5z" fill="none" stroke="currentColor" strokeWidth="1.5"/><path d="M12 8v13" stroke="currentColor" strokeWidth="1.5"/></I>,
+ 'Git':<I c="#F05032"><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="2.5" transform="rotate(45 12 12)" fill="currentColor" opacity=".18"/><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="2.5" transform="rotate(45 12 12)" fill="none" stroke="currentColor" strokeWidth="1.5"/><circle cx="9" cy="9" r="1.7" fill="currentColor"/><circle cx="15" cy="15" r="1.7" fill="currentColor"/><path d="M9 9l4.5 4.5" stroke="currentColor" strokeWidth="1.5"/></I>,
+ 'GitHub':<I c="currentColor"><circle cx="12" cy="10.5" r="7" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="M7.5 5.5 6 3.8M16.5 5.5 18 3.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/><circle cx="9.3" cy="10" r="1.1" fill="currentColor"/><circle cx="14.7" cy="10" r="1.1" fill="currentColor"/><path d="M9.5 21c.6-2.4.4-3.8-1-5M14.5 21c-.6-2.4-.4-3.8 1-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></I>,
+ 'Figma':<I c="#A259FF"><path d="M8.5 2.5h3.5v7H8.5a3.5 3.5 0 1 1 0-7z" fill="#F24E1E"/><path d="M12 2.5h3.5a3.5 3.5 0 0 1 0 7H12v-7z" fill="#FF7262"/><path d="M8.5 9.5H12v7H8.5a3.5 3.5 0 1 1 0-7z" fill="#A259FF"/><circle cx="15.5" cy="13" r="3.5" fill="#1ABCFE"/><path d="M8.5 16.5H12v2.6a3.5 3.5 0 1 1-3.5-3.5v.9z" fill="#0FAF83"/></I>,
+}
+const skillTag={'HTML5':'HTML','CSS3':'CSS','JavaScript':'JavaScript','React':'React','Bootstrap':'Bootstrap','Node.js':'Node.js','Express':'Express','EJS':'EJS','MongoDB':'MongoDB','Figma':'Figma'}
+function useInView(){
+ const ref=useRef(null);const [inView,setInView]=useState(false)
+ useEffect(()=>{const el=ref.current;if(!el)return
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setInView(true);return}
+  const ob=new IntersectionObserver(([e])=>{if(e.isIntersecting){setInView(true);ob.disconnect()}},{threshold:.35})
+  ob.observe(el);return()=>ob.disconnect()},[])
+ return [ref,inView]
+}
+function CountUp({to,from=0,suffix=''}){
+ const [ref,inView]=useInView();const [val,setVal]=useState(from)
+ useEffect(()=>{if(!inView)return
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setVal(to);return}
+  let raf;const t0=performance.now(),dur=1300
+  const tick=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3)
+   setVal(Math.round(from+(to-from)*e));if(k<1)raf=requestAnimationFrame(tick)}
+  raf=requestAnimationFrame(tick);return()=>cancelAnimationFrame(raf)},[inView,to,from])
+ return <span ref={ref}>{val}{suffix&&<i>{suffix}</i>}</span>
+}
+function Stats(){
+ const [ref,inView]=useInView()
+ const stats=[
+  {to:3,from:0,suffix:'+',label:'Projects built & shipped',href:'#work'},
+  {to:2026,from:2019,suffix:'',label:'Junior Developer, Smart Hive',href:'#about'},
+  {to:2029,from:2022,suffix:'',label:'B.Tech ECE, SMVDU',href:'#about'},
+ ]
+ return <div className="container"><div ref={ref} className={`row rule py-5 g-4 stats-row${inView?' in-view':''}`}>
+  {stats.map((st,i)=>(
+   <div className="col-md-4 stat" key={st.label} style={{'--d':`${i*0.15}s`}}>
+    <a className="stat-link" href={st.href} aria-label={`${st.label} — go to section`}>
+     <strong><CountUp to={st.to} from={st.from} suffix={st.suffix}/></strong><p>{st.label}</p>
+    </a>
+   </div>))}
+ </div></div>
+}
+
 export default function App(){
  const [light,setLight]=useState(()=>localStorage.getItem('theme')==='light')
+ const [activeSkill,setActiveSkill]=useState(null)
+ const [skillsRef,skillsInView]=useInView()
  useEffect(()=>{document.body.classList.toggle('light',light);localStorage.setItem('theme',light?'light':'dark')},[light])
  return <>
  <nav className="navpill">
@@ -46,11 +100,7 @@ export default function App(){
   </div>
  </div></header>
 
- <div className="container"><div className="row rule py-5 g-4">
-  <div className="col-md-4 stat"><strong>3<i>+</i></strong><p>Projects built &amp; shipped</p></div>
-  <div className="col-md-4 stat"><strong>2026</strong><p>Junior Developer, Smart Hive</p></div>
-  <div className="col-md-4 stat"><strong>2029</strong><p>B.Tech ECE, SMVDU</p></div>
- </div></div>
+ <Stats/>
 
  <section id="about"><div className="container">
   <p className="mono">01 / The person behind the work</p>
@@ -58,7 +108,12 @@ export default function App(){
   <div className="row align-items-center g-5 mt-3">
    <div className="col-lg-12">
     <p className="lead2 mx-0 text-start">Beginner-to-intermediate frontend, beginner backend — improving every week through real projects. Frontend internship completed at Smart Hive Technologies (Jun–Jul 2026), continuing as Junior Developer since August 2026.</p>
-    <div className="mt-4">{skills.map(s=><span className="pill" key={s}>{s}</span>)}</div>
+    <div ref={skillsRef} className={`mt-4 skills-wrap${skillsInView?' in-view':''}`}>{skills.map((s,i)=>(
+     <button type="button" key={s} style={{'--d':`${i*0.05}s`}} aria-pressed={activeSkill===s}
+      className={`pill skill-pill${activeSkill===s?' active':''}`}
+      onClick={()=>setActiveSkill(activeSkill===s?null:s)}>{skillIcons[s]}{s}</button>))}
+     {activeSkill&&<p className="muted mt-3 skill-hint">{skillTag[activeSkill]?`Projects using ${activeSkill} are highlighted below.`:`${activeSkill} is part of my toolkit.`}</p>}
+    </div>
    </div>
   </div>
  </div></section>
@@ -67,7 +122,7 @@ export default function App(){
   <p className="mono">02 / Selected work</p>
   <h2 className="mt-3 mb-5">Work that<br/><em>speaks first.</em></h2>
   <div className="row g-4">{projects.map(pr=>(
-   <div className="col-md-6 col-lg-4" key={pr.title}><article className="card2 proj-card">
+   <div className="col-md-6 col-lg-4" key={pr.title}><article className={`card2 proj-card${activeSkill&&skillTag[activeSkill]&&pr.tags.includes(skillTag[activeSkill])?' proj-highlight':''}`}>
     <p className="mono">{pr.meta}</p>
     <h3 className="serif fs-2 mt-2">{pr.title}</h3>
     <p className="muted mt-2">{pr.desc}</p>
