@@ -149,3 +149,28 @@ body.light .hero-photo{filter:none;opacity:1}
  .contact-reveal{opacity:1;transform:none;transition:none}
  .btn-wa:hover{transform:none}
 }
+
+/* Journey timeline */
+.journey{position:relative;max-width:760px;margin:0 auto;padding-left:44px}
+.journey-line{position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--border);border-radius:2px;overflow:hidden}
+.journey-fill{width:100%;height:0;background:var(--accent);border-radius:2px;transition:height .15s linear}
+.journey-item{position:relative;padding:0 0 34px;opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.journey-item:last-child{padding-bottom:4px}
+.journey-item.in{opacity:1;transform:none}
+.journey-dot{position:absolute;left:-44px;top:26px;width:24px;height:24px;margin-left:0;border-radius:50%;background:var(--bg);border:2px solid var(--border);transition:border-color .4s ease,background .4s ease}
+.journey-dot::after{content:'';position:absolute;inset:5px;border-radius:50%;background:transparent;transition:background .4s ease}
+.journey-item.in .journey-dot{border-color:var(--accent)}
+.journey-item.in .journey-dot::after{background:var(--accent)}
+.journey-dot-now::before{content:'';position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--accent);opacity:.7;animation:dotPulse 1.8s ease-out infinite}
+.journey-card{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px 26px;color:var(--ink);cursor:pointer;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.journey-card:hover,.journey-card:active,.journey-card:focus-visible{transform:translateY(-3px);border-color:var(--accent)}
+.journey-active .journey-card{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);transform:translateY(-3px)}
+.journey-when{color:var(--accent)}
+.journey-link{margin:14px 0 0 2px;font-weight:600}
+@media(max-width:767px){.journey{padding-left:38px}.journey-dot{left:-38px;width:20px;height:20px;top:24px}.journey-line{left:9px}.journey-card{padding:20px}}
+@media (prefers-reduced-motion:reduce){
+ .journey-item{opacity:1;transform:none;transition:none}
+ .journey-fill{transition:none}
+ .journey-dot-now::before{animation:none;opacity:0}
+ .journey-card:hover,.journey-active .journey-card{transform:none}
+}

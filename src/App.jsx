@@ -14,6 +14,13 @@ const projects=[
   features:['Attendance, subjects & notifications summary','Subject cards','Marks and grades table','No backend — pure frontend'],
   links:[['Live Site ↗','https://murshidgulam.github.io/Projects/student-dashboard/']]},
 ]
+const journey=[
+ {when:'2025',title:'Started at SMVDU',desc:'Began my B.Tech in Electronics and Communication Engineering at Shri Mata Vaishno Devi University, Katra (2025–2029).'},
+ {when:'2025–26',title:'Learning Web Development',desc:'Learned HTML, CSS, JavaScript and React, and built my first projects — including the Panto Furniture landing page and the Student Dashboard.'},
+ {when:'Jun–Jul 2026',title:'Frontend Internship',desc:'Frontend Development Intern at Smart Hive Technologies — built responsive user interfaces and completed the internship with a certificate.'},
+ {when:'Dec 2026',title:'Certified',desc:'Completed the CodeWithHarry Ultimate Web Development Course 2026 — Build Modern Websites.',link:['View Certificate ↗','./certificate.pdf']},
+ {when:'Now',title:'DSA in Java',desc:'Solving DSA problems in Java every day, deepening my MERN stack skills, and building toward an SDE internship.',now:true},
+]
 const services=[
  ['Business Website','₹10,000–18,000','5 pages, mobile-first, WhatsApp enquiry, basic SEO.'],
  ['Landing Page ⭐','₹5,000–8,000','One-page site with call & WhatsApp buttons.'],
@@ -72,6 +79,43 @@ function Stats(){
  </div></div>
 }
 
+function Journey(){
+ const listRef=useRef(null);const fillRef=useRef(null);const [active,setActive]=useState(null)
+ useEffect(()=>{
+  const list=listRef.current,fill=fillRef.current;if(!list||!fill)return
+  const items=[...list.querySelectorAll('.journey-item')]
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   fill.style.height='100%';items.forEach(el=>el.classList.add('in'));return}
+  let raf=0
+  const update=()=>{raf=0
+   const rect=list.getBoundingClientRect(),vh=window.innerHeight,mark=vh*0.78
+   const k=Math.max(0,Math.min(1,(mark-rect.top)/rect.height))
+   fill.style.height=`${k*100}%`
+   items.forEach(el=>{if(el.getBoundingClientRect().top<mark)el.classList.add('in')})}
+  const onScroll=()=>{if(!raf)raf=requestAnimationFrame(update)}
+  update();window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll)
+  return()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onScroll);if(raf)cancelAnimationFrame(raf)}
+ },[])
+ return <section id="journey" className="rule"><div className="container">
+  <p className="mono">02 / Journey</p>
+  <h2 className="mt-3 mb-5">The road<br/><em>so far.</em></h2>
+  <div className="journey" ref={listRef}>
+   <div className="journey-line" aria-hidden="true"><div className="journey-fill" ref={fillRef}></div></div>
+   {journey.map((m,i)=>(
+    <div className={`journey-item${active===i?' journey-active':''}`} key={m.title}>
+     <span className={`journey-dot${m.now?' journey-dot-now':''}`} aria-hidden="true"></span>
+     <button type="button" className="journey-card" aria-pressed={active===i}
+      onClick={()=>setActive(active===i?null:i)}>
+      <p className="mono journey-when">{m.when}</p>
+      <h3 className="serif fs-3 mt-1">{m.title}</h3>
+      <p className="muted mt-2 mb-0">{m.desc}</p>
+     </button>
+     {m.link&&<p className="journey-link"><a className="link-u" href={m.link[1]} target="_blank" rel="noreferrer">{m.link[0]}</a></p>}
+    </div>))}
+  </div>
+ </div></section>
+}
+
 export default function App(){
  const [light,setLight]=useState(()=>localStorage.getItem('theme')==='light')
  const [activeSkill,setActiveSkill]=useState(null)
@@ -84,7 +128,7 @@ export default function App(){
  <nav className="navpill">
   <a className="serif fs-4" href="#top">Murshid</a>
   <div className="d-none d-md-flex gap-4">
-   <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
+   <a href="#about">About</a><a href="#journey">Journey</a><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a>
   </div>
   <button className="toggle" onClick={()=>setLight(!light)}>{light?'🌙 DARK':'☀ LIGHT'}</button>
  </nav>
@@ -121,8 +165,10 @@ export default function App(){
   </div>
  </div></section>
 
+ <Journey/>
+
  <section id="work" className="rule"><div className="container">
-  <p className="mono">02 / Selected work</p>
+  <p className="mono">03 / Selected work</p>
   <h2 className="mt-3 mb-5">Work that<br/><em>speaks first.</em></h2>
   <div className="row g-4">{projects.map(pr=>(
    <div className="col-md-6 col-lg-4" key={pr.title}><article className={`card2 proj-card${activeSkill&&skillTag[activeSkill]&&pr.tags.includes(skillTag[activeSkill])?' proj-highlight':''}`}>
@@ -139,7 +185,7 @@ export default function App(){
  </div></section>
 
  <section id="services" className="rule"><div className="container">
-  <p className="mono">03 / Services</p>
+  <p className="mono">04 / Services</p>
   <h2 className="mt-3 mb-5">Honest pricing,<br/><em>no surprises.</em></h2>
   <div className="row g-4">{services.map(([t,p,d])=>(
    <div className="col-md-4" key={t}><div className="card2">
@@ -151,7 +197,7 @@ export default function App(){
  </div></section>
 
  <section id="certifications" className="rule"><div className="container">
-  <p className="mono">04 / Certifications</p>
+  <p className="mono">05 / Certifications</p>
   <h2 className="mt-3 mb-5">Learning,<br/><em>certified.</em></h2>
   <div className="row g-4"><div className="col-md-8"><div className="card2 cert-card">
    <p className="mono">CodeWithHarry · December 2026</p>
