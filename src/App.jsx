@@ -79,6 +79,18 @@ export default function App(){
   <p className="muted mt-4">50% advance · 50% on delivery</p>
  </div></section>
 
+ <section id="certifications" className="rule"><div className="container">
+  <p className="mono">04 / Certifications</p>
+  <h2 className="mt-3 mb-5">Learning,<br/><em>certified.</em></h2>
+  <div className="row g-4"><div className="col-md-8"><div className="card2 cert-card">
+   <p className="mono">CodeWithHarry · December 2026</p>
+   <h3 className="serif fs-2 mt-2">Ultimate Web Development Course 2026 — Build Modern Websites</h3>
+   <p className="muted mt-2">Completed the full web development course covering HTML, CSS, JavaScript, React, Node.js, Express.js and MongoDB.</p>
+   <p className="mono cert-id">Credential ID · CWH-THE-ULTIMATE-WEB-DEV-COURSE-OCPA6KR5</p>
+   <a className="link-u" href="./certificate.pdf" target="_blank" rel="noreferrer">View Certificate ↗</a>
+  </div></div></div>
+ </div></section>
+
  <section id="contact" className="rule text-center"><div className="container">
   <p className="mono"><span className="dot"></span>Available for freelance &amp; internships</p>
   <h2 className="mt-3">Let's build<br/><em>something great.</em></h2>

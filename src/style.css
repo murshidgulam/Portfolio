@@ -94,3 +94,7 @@ body.light .hero-content{text-shadow:none}
 }
 body.light .hero-photo{filter:none;opacity:1}
 @media(max-width:767px){.hero-photo{width:min(300px,72vw);top:78px}.hero-content{padding-top:230px}}
+
+/* Certifications */
+.cert-card{border-left:3px solid var(--accent)}
+.cert-id{margin-top:18px;letter-spacing:.08em;text-transform:none;overflow-wrap:anywhere}
