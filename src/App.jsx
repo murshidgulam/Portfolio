@@ -59,7 +59,7 @@ function Stats(){
  const [ref,inView]=useInView()
  const stats=[
   {to:3,from:0,suffix:'+',label:'Projects built & shipped',href:'#work'},
-  {to:2026,from:2019,suffix:'',label:'Junior Developer, Smart Hive',href:'#about'},
+  {to:2026,from:2019,suffix:'',label:'Frontend Internship, Smart Hive',href:'#about'},
   {to:2029,from:2022,suffix:'',label:'B.Tech ECE, SMVDU',href:'#about'},
  ]
  return <div className="container"><div ref={ref} className={`row rule py-5 g-4 stats-row${inView?' in-view':''}`}>
@@ -99,7 +99,7 @@ export default function App(){
   </div>
   <div className="row mt-5 pt-4 rule text-start w-100">
    <div className="col-6"><p className="mono">Scroll ↓</p></div>
-   <div className="col-6 text-end"><p className="mono">Since 2026 · Smart Hive</p></div>
+   <div className="col-6 text-end"><p className="mono">React · MERN</p></div>
   </div>
  </div></header>
 
@@ -110,7 +110,7 @@ export default function App(){
   <h2 className="mt-3">Engineering mind,<br/><em>builder's ambition.</em></h2>
   <div className="row align-items-center g-5 mt-3">
    <div className="col-lg-12">
-    <p className="lead2 mx-0 text-start">Beginner-to-intermediate frontend, beginner backend — improving every week through real projects. Frontend internship completed at Smart Hive Technologies (Jun–Jul 2026), continuing as Junior Developer since August 2026.</p>
+    <p className="lead2 mx-0 text-start">Beginner-to-intermediate frontend, beginner backend — improving every week through real projects. Frontend internship completed at Smart Hive Technologies (Jun–Jul 2026). Now focused on building real projects, DSA in Java, and MERN depth.</p>
     <div ref={skillsRef} className={`mt-4 skills-wrap${skillsInView?' in-view':''}`}>{skills.map((s,i)=>(
      <button type="button" key={s} style={{'--d':`${i*0.05}s`}} aria-pressed={activeSkill===s}
       className={`pill skill-pill${activeSkill===s?' active':''}`}
