@@ -4,15 +4,15 @@ const projects=[
  {title:'Panto Furniture Website',meta:'01 · Landing Page',tags:['React','Bootstrap','Figma'],
   desc:'A responsive landing page for a furniture brand, built in React with Bootstrap from a Figma design — clean layout and a mobile-friendly experience.',
   features:['Built from a Figma design','Responsive, mobile-first layout','React components with Bootstrap styling'],
-  links:[['GitHub ↗','https://github.com/murshidgulam']]},
+  links:[]},
  {title:'Notes Management App',meta:'02 · Full-Stack App',tags:['Node.js','Express','EJS','MongoDB'],
   desc:'A full-stack notes app where users create their own account and manage their personal notes, with MongoDB storing users and notes.',
   features:['Sign up, login and logout','Passwords stored hashed','Create, edit and delete notes','MongoDB database'],
-  links:[['GitHub Repository ↗','https://github.com/murshidgulam/notes-management-app']]},
+  links:[]},
  {title:'Student Dashboard',meta:'03 · Frontend UI',tags:['HTML','CSS','JavaScript'],
   desc:'A purely frontend student dashboard built with HTML, CSS and JavaScript — attendance, subjects and notifications at a glance, with subject cards and a marks table.',
   features:['Attendance, subjects & notifications summary','Subject cards','Marks and grades table','No backend — pure frontend'],
-  links:[['Live Site ↗','https://murshidgulam.github.io/Projects/student-dashboard/'],['GitHub ↗','https://github.com/murshidgulam/Projects']]},
+  links:[['Live Site ↗','https://murshidgulam.github.io/Projects/student-dashboard/']]},
 ]
 const services=[
  ['Business Website','₹10,000–18,000','5 pages, mobile-first, WhatsApp enquiry, basic SEO.'],
@@ -128,9 +128,9 @@ export default function App(){
     <p className="muted mt-2">{pr.desc}</p>
     <ul className="proj-features">{pr.features.map(f=><li key={f}>{f}</li>)}</ul>
     <div className="mt-3">{pr.tags.map(t=><span className="pill" key={t}>{t}</span>)}</div>
-    <div className="proj-links">{pr.links.map(([label,href])=>(
+    {pr.links.length>0&&<div className="proj-links">{pr.links.map(([label,href])=>(
      <a className="link-u" key={href} href={href} target="_blank" rel="noreferrer">{label}</a>))}
-    </div>
+    </div>}
    </article></div>))}
   </div>
  </div></section>
