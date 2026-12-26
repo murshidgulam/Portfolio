@@ -174,3 +174,91 @@ body.light .hero-photo{filter:none;opacity:1}
  .journey-dot-now::before{animation:none;opacity:0}
  .journey-card:hover,.journey-active .journey-card{transform:none}
 }
+
+/* Spacing system — one rhythm for the whole page (27 Dec 2026 audit)
+   Scale: 8 / 12 / 16 / 24 / 32 / 40 / 56 / 88. Section pad 88 desktop,
+   56 mobile; heading block = eyebrow 12 + h2, then 40 (32 mobile) to
+   content; card pad 28 (24 mobile); side gutter 24 (20 mobile). */
+.container{padding-left:24px;padding-right:24px}
+section{padding:88px 0}
+section[id]{scroll-margin-top:96px}
+section .container>.mono{margin-bottom:12px}
+section .container>h2{margin-top:0;margin-bottom:40px;line-height:1.05}
+
+/* Hero */
+.hero{padding-bottom:36px}
+.hero .mono{margin-bottom:14px}
+.hero h1{margin-bottom:0}
+.hero .lead2{margin:20px auto 0;line-height:1.6}
+.hero .d-flex{margin-top:32px}
+.btn-pill{padding:14px 34px;min-height:52px}
+.toggle{padding:10px 18px;min-height:44px}
+.navpill .d-md-flex a{padding:10px 2px}
+
+/* Stats: sits between hero and About, so it carries less air */
+.stats-row{padding-top:40px;padding-bottom:40px}
+.stat-link{padding:12px 14px;margin:-12px -14px}
+.stat-link p{margin-top:8px}
+#about{padding-top:56px}
+
+/* About + skills */
+#about .container>h2{margin-bottom:32px}
+#about .row{margin-top:0}
+#about .lead2{margin:0;max-width:760px;line-height:1.65}
+#about .skills-wrap{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+.skill-pill{margin:0;padding:9px 16px;min-height:40px}
+.skill-hint{flex-basis:100%;margin:8px 0 0}
+
+/* Cards (projects / services / certifications share one padding) */
+.card2{padding:28px}
+.card2>.mono{margin-bottom:10px}
+.card2 h3{margin-top:0;margin-bottom:12px}
+.card2 p.muted{margin-bottom:0;line-height:1.6}
+.proj-features{margin:14px 0 0}
+.proj-features li{margin:0 0 6px}
+.proj-features li:last-child{margin-bottom:0}
+.proj-card>div:not(.proj-links){display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.proj-card .pill{margin:0;padding:8px 14px}
+.proj-links{padding-top:20px}
+#services .price{margin:0 0 12px}
+#services .card2 p.muted{margin-bottom:18px}
+#services .card2 .link-u{display:inline-block;padding:6px 0}
+#services .container>p.muted{margin:28px 0 0}
+.cert-id{margin:16px 0 18px}
+.cert-card .link-u{display:inline-block;padding:6px 0}
+
+/* Journey */
+.journey-item{padding-bottom:28px}
+.journey-item:last-child{padding-bottom:0}
+.journey-card{padding:24px 26px}
+.journey-when{margin-bottom:8px}
+.journey-card h3{margin-top:0;margin-bottom:8px}
+.journey-card p.muted{margin:0;line-height:1.6}
+.journey-link{margin:12px 0 0 2px}
+.journey-link a{display:inline-block;padding:6px 0}
+
+/* Contact + footer */
+#contact .container>h2{margin-bottom:32px}
+#contact .btn-wa{margin-top:0}
+#contact p.muted{margin-top:28px;margin-bottom:0;line-height:1.7}
+.copy-btn{padding:8px 14px;min-height:36px;vertical-align:middle}
+footer{padding:48px 0 28px}
+footer .container+.container{margin-top:28px}
+footer p.mono{margin-bottom:0}
+.footer-link{display:inline-block;padding:8px 2px}
+
+@media(max-width:767px){
+ .container{padding-left:20px;padding-right:20px}
+ section{padding:56px 0}
+ section[id]{scroll-margin-top:84px}
+ section .container>h2{margin-bottom:32px}
+ .hero{padding-bottom:28px}
+ .hero .d-flex{margin-top:28px;gap:20px!important}
+ .stats-row{padding-top:32px;padding-bottom:32px;--bs-gutter-y:2rem}
+ #about{padding-top:40px}
+ #about .container>h2{margin-bottom:24px}
+ .card2{padding:24px}
+ .journey-card{padding:22px}
+ #contact .container>h2{margin-bottom:28px}
+ footer{padding:40px 0 24px}
+}
