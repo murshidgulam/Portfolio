@@ -133,7 +133,7 @@ export default function App(){
   <button className="toggle" onClick={()=>setLight(!light)}>{light?'🌙 DARK':'☀ LIGHT'}</button>
  </nav>
 
- <header className="hero" id="top"><picture><source srcSet="/ProfilePicture.PNG" type="image/png"/><img className="hero-photo" src="/ProfilePicture.PNG" alt="Md Gulam Murshid" width="433" height="577" loading="eager" fetchPriority="high"/></picture><div className="reveal hero-content">
+ <header className="hero" id="top"><picture><source srcSet="https://murshidgulam.github.io/Portfolio/ProfilePicture.PNG" type="image/png"/><img className="hero-photo" src="https://murshidgulam.github.io/Portfolio/ProfilePicture.PNG" alt="Md Gulam Murshid" width="433" height="577" loading="eager" fetchPriority="high"/></picture><div className="reveal hero-content">
   <p className="mono"><span className="dot"></span>Frontend Developer · India</p>
   <h1>Md Gulam<br/><em>Murshid</em></h1>
   <p className="lead2">I build clean, fast websites with React — for businesses that want customers, and teams that want quality.</p>
